@@ -38,7 +38,7 @@ If you prefer not to use `setup.sh`:
 ```bash
 # Python 3.10+ required
 python3 -m venv ~/.venvs/baseline
-~/.venvs/baseline/bin/pip install mcp[cli] fastmcp rank_bm25 python-frontmatter pymupdf
+~/.venvs/baseline/bin/pip install "mcp[cli]>=1.27,<2" fastmcp rank_bm25 python-frontmatter pymupdf
 ```
 
 Edit `.mcp.json` in the vault root — replace template paths with your actual venv and vault locations. Always use the **full path** to the venv's `python` binary; bare `python` resolves inconsistently across systems.

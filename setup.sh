@@ -51,13 +51,13 @@ VENV_PYTHON="${VENV_DIR}/bin/python"
 
 info "Installing MCP dependencies (this takes ~30s)..."
 "$VENV_PYTHON" -m pip install --quiet --upgrade pip
-"$VENV_PYTHON" -m pip install --quiet "mcp[cli]" fastmcp rank_bm25 python-frontmatter pymupdf
+"$VENV_PYTHON" -m pip install --quiet "mcp[cli]>=1.27,<2" fastmcp rank_bm25 python-frontmatter pymupdf
 info "Dependencies installed ✓"
 
 # ── 4. Verify ─────────────────────────────────────────────────────────────────
 
 info "Verifying installation..."
-"$VENV_PYTHON" -c "import fastmcp, frontmatter, rank_bm25, fitz; print('  fastmcp, frontmatter, rank_bm25, pymupdf — all ok')" \
+"$VENV_PYTHON" -c "from mcp.server.fastmcp import FastMCP; import frontmatter, rank_bm25, fitz; print('  mcp 1.x, frontmatter, rank_bm25, pymupdf: all ok')" \
   || error "Verification failed — check pip output above."
 
 # ── 5. Write .mcp.json ────────────────────────────────────────────────────────
