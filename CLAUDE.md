@@ -434,9 +434,9 @@ If the URL requires authentication, prompt:
 
 ## OpenClaw Integration
 
-TechWiki is the knowledge base for an OpenClaw homelab agent. OpenClaw skills
+baseline is the knowledge base for an OpenClaw homelab agent. OpenClaw skills
 reference wiki runbooks and system health baselines. The following conventions
-apply to make TechWiki machine-readable by OpenClaw:
+apply to make the wiki machine-readable by OpenClaw:
 
 - Every `wiki/systems/` page with `openclaw_monitor: true` in frontmatter will be
   polled by the corresponding OpenClaw skill

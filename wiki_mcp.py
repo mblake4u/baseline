@@ -65,13 +65,16 @@ logger = logging.getLogger("wiki_mcp")
 # ── Configuration ──────────────────────────────────────────────────────────────
 
 WIKI_ROOT = Path(os.environ.get("WIKI_ROOT", Path.home() / "baseline"))
+# Display name for this vault (index title, messages). Defaults to the vault
+# folder name, so one copy of this file serves every instance unchanged.
+WIKI_NAME = os.environ.get("WIKI_NAME", WIKI_ROOT.name)
 WIKI_DIR = WIKI_ROOT / "wiki"
 RAW_DIR = WIKI_ROOT / "raw"
 BACKUP_DIR = WIKI_ROOT / ".backups"
 
 # ── Server ─────────────────────────────────────────────────────────────────────
 
-mcp = FastMCP("baseline_wiki")
+mcp = FastMCP("wiki_mcp")
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
 
@@ -290,7 +293,7 @@ async def wiki_read(params: WikiReadInput) -> str:
             return f"'{params.path}' is a directory. Contents:\n" + "\n".join(sorted(files))
         return p.read_text(encoding="utf-8")
     except ValueError:
-        return "Error: Path escapes the vault root. Only paths within the baseline vault are accessible."
+        return f"Error: Path escapes the vault root. Only paths within the {WIKI_NAME} vault are accessible."
     except Exception as e:
         return f"Error reading '{params.path}': {e}"
 
@@ -529,12 +532,12 @@ async def wiki_index_rebuild() -> str:
         now = datetime.now(timezone.utc)
         lines = [
             "---",
-            "title: baseline Index",
+            f"title: {WIKI_NAME} Index",
             "category: meta",
             f"last_updated: {now.strftime('%Y-%m-%d')}",
             "---",
             "",
-            "# baseline Index",
+            f"# {WIKI_NAME} Index",
             "",
             f"*Rebuilt {now.strftime('%Y-%m-%d %H:%M UTC')}. Total pages: {len(pages)}*",
             "",
@@ -820,7 +823,7 @@ async def wiki_ingest_raw(params: WikiIngestRawInput) -> str:
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(description="baseline MCP Server")
+    parser = argparse.ArgumentParser(description="Wiki MCP Server (baseline template)")
     parser.add_argument(
         "--wiki-root",
         help="Path to vault root (overrides WIKI_ROOT env var)",
@@ -834,5 +837,5 @@ if __name__ == "__main__":
         RAW_DIR = WIKI_ROOT / "raw"
         BACKUP_DIR = WIKI_ROOT / ".backups"
 
-    logger.info(f"baseline MCP starting — vault root: {WIKI_ROOT}")
+    logger.info(f"{WIKI_NAME} wiki MCP starting, vault root: {WIKI_ROOT}")
     mcp.run()
