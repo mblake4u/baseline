@@ -51,8 +51,8 @@ primary_dhcp_gateway: 192.168.1.1
    ```
 4. Force renewal on critical clients:
    ```bash
-   ssh michael@192.168.1.20 'sudo dhclient -r eth0 && sudo dhclient eth0'  # pi4-monitor
-   ssh michael@192.168.1.21 'sudo dhclient -r eth0 && sudo dhclient eth0'  # pi5-services
+   ssh <user>@192.168.1.20 'sudo dhclient -r eth0 && sudo dhclient eth0'  # pi4-monitor
+   ssh <user>@192.168.1.21 'sudo dhclient -r eth0 && sudo dhclient eth0'  # pi5-services
    ```
 5. Remaining clients recover on next DHCP lease renewal (max 12h, typically within minutes)
 
@@ -90,8 +90,8 @@ primary_dhcp_gateway: 192.168.1.2
 3. Standby router becomes LAN gateway at 192.168.1.2
 4. Force DHCP renewal on critical clients:
    ```bash
-   ssh michael@192.168.1.20 'sudo dhclient -r eth0 && sudo dhclient eth0'
-   ssh michael@192.168.1.21 'sudo dhclient -r eth0 && sudo dhclient eth0'
+   ssh <user>@192.168.1.20 'sudo dhclient -r eth0 && sudo dhclient eth0'
+   ssh <user>@192.168.1.21 'sudo dhclient -r eth0 && sudo dhclient eth0'
    ssh root@192.168.1.10 'dhclient -r vmbr0 && dhclient vmbr0'
    ```
 5. Wait for remaining clients to acquire leases (monitor with: `ssh root@192.168.1.2 'cat /tmp/dhcp.leases'`)
