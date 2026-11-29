@@ -20,7 +20,7 @@ baseline is different: the agent keeps it current as your setup evolves.
 
 ## Demo
 
-> *Screenshots and screen recording coming — see the [`example`](https://github.com/Everyday-A-I/baseline/tree/example) branch for a fully populated fictional homelab.*
+> *Screenshots and screen recording coming; see the [`example`](https://github.com/mblake4u/baseline/tree/example) branch for a fully populated fictional homelab.*
 
 ---
 
@@ -89,7 +89,7 @@ You then restart Claude Code (MCP servers load at startup — this cannot be aut
 | Create system page, update topology, log change | Claude Code |
 
 ```bash
-git clone https://github.com/Everyday-A-I/baseline my-homelab-wiki
+git clone https://github.com/mblake4u/baseline my-homelab-wiki
 cd my-homelab-wiki
 claude
 # say: "Set up baseline"
