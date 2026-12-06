@@ -1,11 +1,8 @@
 {
   "mcpServers": {
     "wiki_mcp": {
-      "command": "python",
-      "args": ["/path/to/baseline/wiki_mcp.py"],
-      "env": {
-        "WIKI_ROOT": "/path/to/baseline"
-      }
+      "command": "/path/to/venv/bin/python",
+      "args": ["${CLAUDE_PROJECT_DIR:-.}/wiki_mcp.py"]
     }
   }
 }

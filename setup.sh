@@ -68,16 +68,14 @@ cat > "${VAULT_ROOT}/.mcp.json" <<EOF
   "mcpServers": {
     "wiki_mcp": {
       "command": "${VENV_PYTHON}",
-      "args": ["${MCP_SCRIPT}"],
-      "env": { "WIKI_ROOT": "${VAULT_ROOT}" }
+      "args": ["\${CLAUDE_PROJECT_DIR:-.}/wiki_mcp.py"]
     }
   }
 }
 EOF
 info ".mcp.json written ✓"
 info "  command : ${VENV_PYTHON}"
-info "  script  : ${MCP_SCRIPT}"
-info "  WIKI_ROOT: ${VAULT_ROOT}"
+info "  script  : \${CLAUDE_PROJECT_DIR:-.}/wiki_mcp.py (the session's own vault or worktree)"
 
 # ── 6. Exclude .mcp.json from git (machine-specific, not for committing) ───────
 

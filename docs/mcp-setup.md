@@ -48,12 +48,13 @@ Edit `.mcp.json` in the vault root — replace template paths with your actual v
   "mcpServers": {
     "wiki_mcp": {
       "command": "/home/you/.venvs/baseline/bin/python",
-      "args": ["/home/you/baseline/wiki_mcp.py"],
-      "env": { "WIKI_ROOT": "/home/you/baseline" }
+      "args": ["${CLAUDE_PROJECT_DIR:-.}/wiki_mcp.py"]
     }
   }
 }
 ```
+
+Leave `WIKI_ROOT` out of this file. Without it the server uses `CLAUDE_PROJECT_DIR`, which Claude Code sets to the session's project root, so a session started with `claude --worktree <name>` reads and writes its own worktree (and its branch) instead of the main checkout. `${CLAUDE_PROJECT_DIR:-.}` falls back to `.`, the directory the server starts in, which is the same place.
 
 After writing `.mcp.json`, **restart Claude Code**. MCP servers load at startup — changes mid-session have no effect.
 
@@ -74,6 +75,28 @@ Example layout:
   baseline/.mcp.json     → uses ~/.venvs/baseline/bin/python
   my-other-wiki/.mcp.json → uses ~/.venvs/my-other-wiki/bin/python
 ```
+
+### Using a vault from another project
+
+The `.mcp.json` above only works for sessions launched inside the vault. To give a session in another project the wiki tools, use a second config with absolute paths and an explicit `WIKI_ROOT` (which always wins), for example `mcp-external.json` in the vault:
+
+```json
+{
+  "mcpServers": {
+    "wiki_mcp": {
+      "command": "/home/you/.venvs/baseline/bin/python",
+      "args": ["/home/you/baseline/wiki_mcp.py"],
+      "env": { "WIKI_ROOT": "/home/you/baseline" }
+    }
+  }
+}
+```
+
+```bash
+cd /path/to/other-project && claude --mcp-config /home/you/baseline/mcp-external.json
+```
+
+Writes from such a session land in the vault's main checkout, not in a worktree.
 
 ---
 

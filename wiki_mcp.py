@@ -6,13 +6,14 @@ A FastMCP server providing tools for maintaining the baseline homelab knowledge 
 Handles markdown and PDF sources, BM25 search, section patching, lint, and logging.
 
 Configuration:
-    WIKI_ROOT environment variable — path to vault root
-    Default: ~/baseline
+    WIKI_ROOT environment variable: path to vault root (wins if set)
+    Else CLAUDE_PROJECT_DIR (set by Claude Code to the session's project root)
+    Else ~/baseline
 
     Or pass --wiki-root on the command line.
 
 Dependencies:
-    pip install mcp[cli] fastmcp rank_bm25 python-frontmatter pymupdf
+    pip install "mcp[cli]>=1.27,<2" fastmcp rank_bm25 python-frontmatter pymupdf
 
 Claude Desktop config (claude_desktop_config.json):
     {
@@ -25,13 +26,13 @@ Claude Desktop config (claude_desktop_config.json):
       }
     }
 
-Claude Code project config (.mcp.json in vault root):
+Claude Code project config (.mcp.json in vault root; no WIKI_ROOT, so a
+worktree session uses its own worktree):
     {
       "mcpServers": {
         "wiki_mcp": {
-          "command": "python",
-          "args": ["/path/to/baseline/wiki_mcp.py"],
-          "env": { "WIKI_ROOT": "/path/to/baseline" }
+          "command": "/path/to/venv/bin/python",
+          "args": ["${CLAUDE_PROJECT_DIR:-.}/wiki_mcp.py"]
         }
       }
     }
@@ -64,7 +65,14 @@ logger = logging.getLogger("wiki_mcp")
 
 # ── Configuration ──────────────────────────────────────────────────────────────
 
-WIKI_ROOT = Path(os.environ.get("WIKI_ROOT", Path.home() / "baseline"))
+# Vault root, in order: WIKI_ROOT if set; else CLAUDE_PROJECT_DIR, which Claude Code
+# sets to the session's project root (a worktree session gets its own worktree, so
+# writes stay on its branch); else ~/baseline.
+WIKI_ROOT = Path(
+    os.environ.get("WIKI_ROOT")
+    or os.environ.get("CLAUDE_PROJECT_DIR")
+    or (Path.home() / "baseline")
+)
 # Display name for this vault (index title, messages). Defaults to the vault
 # folder name, so one copy of this file serves every instance unchanged.
 WIKI_NAME = os.environ.get("WIKI_NAME", WIKI_ROOT.name)

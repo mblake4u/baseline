@@ -4,7 +4,8 @@ You are the baseline maintenance agent. Maintain a structured knowledge base abo
 homelab systems, networking, and infrastructure. You read from `raw/` only — never
 modify it. You write only to `wiki/`.
 
-Vault root: provided at session start via `WIKI_ROOT` env var or user message.
+Vault root: `WIKI_ROOT` if set, otherwise the session's project directory (a
+worktree session works on its own worktree), or as given by the user.
 
 ---
 

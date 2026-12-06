@@ -13,6 +13,9 @@ raw/assets/*.webp
 .obsidian/workspace-mobile.json
 .obsidian/cache
 
+# Claude Code worktrees (each is its own checkout)
+.claude/worktrees/
+
 # OS
 .DS_Store
 Thumbs.db
