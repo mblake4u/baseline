@@ -459,6 +459,43 @@ and the estimated impact level.
 
 ---
 
+## Template and Instances
+
+This repository is either the **template** (no `upstream` git remote) or an
+**instance** of it: a vault holding real homelab data whose `upstream` remote
+points at the template. Instances keep this file byte-identical to the
+template, so every session, in either, reads the same process.
+
+- **Shared vs instance files.** Shared, never edited in an instance:
+  `CLAUDE.md`, `wiki_mcp.py`, `setup.sh`, `docs/`, `scripts/`, `.gitignore`,
+  `.claude/settings.json`. Instance only: `.claude/rules/*.md` (the
+  instance's identity, visibility and values for the angle-bracket
+  placeholders above), `.mcp.json`, and all `wiki/` and `raw/` content. An
+  instance's `.gitattributes` marks its own files `merge=ours` (needs
+  `git config merge.ours.driver true`).
+- **Down (template to instance).** In the instance:
+  `git fetch upstream && git merge upstream/main`, then log
+  `## [YYYY-MM-DD] update | Sync from template (<short sha>)`.
+- **Up (instance to template).** In an instance session, a generic
+  improvement (schema, server, scripts, docs) is recorded, not patched into a
+  shared file: append `## [YYYY-MM-DD] update | template: <what>` to the
+  instance's `wiki/log.md` and tell the user. The `<what>` text is the
+  candidate's key. A template session then writes the generic version (no
+  real hostnames, addresses, usernames, network IDs or keys: the template may
+  be public), commits it on a branch, and the template's owner pushes. Once
+  it is merged down, append
+  `## [YYYY-MM-DD] update | upstreamed: <same what> (template <short sha>)`
+  to the instance log. Never edit the original entry: the log is append-only.
+- **Drift check.** `.claude/settings.json` runs `scripts/sync-check.sh` at
+  session start. In an instance it reports, in one line, template commits not
+  yet merged, shared files that differ from the template, and candidates with
+  no `upstreamed:` entry. In the template it reports candidates waiting in the
+  instances listed, one absolute path per line, in the untracked
+  `.claude/instances.local`. It is silent when all is clean and never blocks.
+  When it reports, raise it with the user before other work.
+
+---
+
 ## Git Workflow
 
 Commit after every meaningful agent session. Suggested commit message formats:

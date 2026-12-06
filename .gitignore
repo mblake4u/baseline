@@ -16,6 +16,9 @@ raw/assets/*.webp
 # Claude Code worktrees (each is its own checkout)
 .claude/worktrees/
 
+# Per-machine list of instance paths for scripts/sync-check.sh
+.claude/instances.local
+
 # OS
 .DS_Store
 Thumbs.db
