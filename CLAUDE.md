@@ -470,9 +470,12 @@ template, so every session, in either, reads the same process.
   `CLAUDE.md`, `wiki_mcp.py`, `setup.sh`, `docs/`, `scripts/`, `.gitignore`,
   `.claude/settings.json`. Instance only: `.claude/rules/*.md` (the
   instance's identity, visibility and values for the angle-bracket
-  placeholders above), `.mcp.json`, and all `wiki/` and `raw/` content. An
-  instance's `.gitattributes` marks its own files `merge=ours` (needs
-  `git config merge.ours.driver true`).
+  placeholders above), `.mcp.json`, and all `wiki/` and `raw/` content. In
+  an instance's `.gitattributes`, `.mcp.json` and other machine config may be
+  `merge=ours` (needs `git config merge.ours.driver true`) and `wiki/log.md`
+  should be `merge=union`. Mark nothing else `merge=ours`: the rule applies
+  to every merge, including the instance's own branch merges, and silently
+  keeps one side's whole file.
 - **Down (template to instance).** In the instance:
   `git fetch upstream && git merge upstream/main`, then log
   `## [YYYY-MM-DD] update | Sync from template (<short sha>)`.
